@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼圖編輯器 & 遊戲系統</title>
+    <link rel="stylesheet" href="puzzle-style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 可自定義拖放拼圖系統</h1>
+        <div class="mode-switch">
+            <button id="edit-mode-btn" class="active">編輯模式</button>
+            <button id="play-mode-btn">遊戲模式</button>
+        </div>
+    </div>
+
+    <!-- 編輯模式 -->
+    <div id="edit-mode" class="mode-container active">
+        <div class="edit-panel">
+            <div class="panel-section">
+                <h2>1. 上傳圖片</h2>
+                <input type="file" id="image-upload" accept="image/*">
+                <div class="image-info">
+                    <label>圖片寬度 (px):</label>
+                    <input type="number" id="image-width" value="800" min="400" max="1200">
+                    <label>圖片高度 (px):</label>
+                    <input type="number" id="image-height" value="600" min="300" max="900">
+                    <button id="apply-size-btn">應用大小</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2>2. 選項設定</h2>
+                <div class="options-editor">
+                    <div class="option-input-group">
+                        <label>選項標籤:</label>
+                        <input type="text" id="option-label" placeholder="例如: A">
+                        <label>選項文字:</label>
+                        <input type="text" id="option-text" placeholder="例如: Selects view">
+                        <button id="add-option-btn">新增選項</button>
+                    </div>
+                    <div class="options-list" id="options-list">
+                        <p class="hint">請新增選項...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2>3. 拖放區域設定</h2>
+                <div class="dropzone-editor">
+                    <button id="add-dropzone-btn">新增拖放區域</button>
+                    <div class="dropzone-info">
+                        <p class="hint">點擊「新增拖放區域」後，在圖片上拖動創建區域</p>
+                        <p class="hint">點擊區域可以編輯位置和設定答案</p>
+                    </div>
+                    <div id="dropzone-list"></div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2>4. 保存與導出</h2>
+                <div class="save-controls">
+                    <button id="save-config-btn" class="primary-btn">💾 保存配置</button>
+                    <button id="export-config-btn">📤 導出JSON</button>
+                    <button id="import-config-btn">📥 導入JSON</button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2>5. 系統管理</h2>
+                <div class="system-controls">
+                    <button id="reset-all-btn" class="warning-btn">🔄 重置所有配置</button>
+                    <button id="clear-storage-btn" class="danger-btn">🗑️ 清除本地存儲</button>
+                    <p class="hint" style="margin-top: 10px; color: #d32f2f;">
+                        ⚠️ 重置所有配置：清空當前編輯器中的所有內容<br>
+                        ⚠️ 清除本地存儲：刪除瀏覽器中保存的配置
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <div class="canvas-wrapper" id="edit-canvas-wrapper">
+                <div id="edit-canvas" class="edit-canvas">
+                    <div class="placeholder">請上傳圖片開始編輯</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 遊戲模式 -->
+    <div id="play-mode" class="mode-container">
+        <div class="play-area">
+            <div class="options-panel">
+                <h2>拖放選項</h2>
+                <div id="play-options-container" class="play-options">
+                    <p class="hint">請先在編輯模式創建拼圖</p>
+                </div>
+            </div>
+
+            <div class="game-canvas-container">
+                <div class="game-canvas-wrapper" id="game-canvas-wrapper">
+                    <div id="game-canvas" class="game-canvas">
+                        <div class="placeholder">請先在編輯模式創建拼圖</div>
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button id="check-answer-btn" class="primary-btn">✅ 檢查答案</button>
+                    <button id="reset-game-btn">🔄 重置</button>
+                    <button id="toggle-instant-btn">⚡ 即時模式: 關閉</button>
+                </div>
+                
+                <div id="game-results" class="game-results"></div>
+                
+                <div class="game-tips">
+                    💡 提示：每個區域只能放一個答案 | 雙擊區域可清空答案
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 選中拖放區編輯彈窗 -->
+    <div id="dropzone-modal" class="modal">
+        <div class="modal-content">
+            <h3>編輯拖放區域</h3>
+            <div class="modal-form">
+                <label>區域編號:</label>
+                <input type="number" id="modal-dropzone-number" min="1">
+                
+                <label>正確答案 (可選多個):</label>
+                <div class="answer-selection">
+                    <select id="modal-dropzone-answer" multiple size="6">
+                        <option value="" disabled>請先創建選項...</option>
+                    </select>
+                    <p class="hint" style="margin-top: 5px;">按住 Ctrl/Cmd 可選擇多個答案</p>
+                </div>
+                
+                <label>位置 X (%):</label>
+                <input type="number" id="modal-dropzone-x" min="0" max="100" step="0.1">
+                
+                <label>位置 Y (%):</label>
+                <input type="number" id="modal-dropzone-y" min="0" max="100" step="0.1">
+                
+                <label>寬度 (%):</label>
+                <input type="number" id="modal-dropzone-width" min="1" max="100" step="0.1">
+                
+                <label>高度 (%):</label>
+                <input type="number" id="modal-dropzone-height" min="1" max="100" step="0.1">
+                
+                <div class="modal-buttons">
+                    <button id="modal-save-btn" class="primary-btn">保存</button>
+                    <button id="modal-delete-btn" class="danger-btn">刪除</button>
+                    <button id="modal-cancel-btn">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="puzzle-editor.js"></script>
+</body>
+</html>
+

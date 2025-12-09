@@ -1,0 +1,895 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.header {
+    background: white;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 24px;
+    color: #667eea;
+}
+
+.mode-switch {
+    display: flex;
+    gap: 10px;
+}
+
+.mode-switch button {
+    padding: 10px 20px;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.mode-switch button.active {
+    background: #667eea;
+    color: white;
+}
+
+.mode-switch button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.mode-container {
+    display: none;
+    padding: 20px;
+}
+
+.mode-container.active {
+    display: flex;
+    gap: 20px;
+}
+
+/* 編輯模式樣式 */
+#edit-mode {
+    flex-direction: row;
+    height: calc(100vh - 90px);
+}
+
+.edit-panel {
+    width: 350px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.panel-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+}
+
+.panel-section h2 {
+    font-size: 18px;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.image-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.image-info label {
+    font-size: 14px;
+    color: #666;
+}
+
+.image-info input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.image-info button {
+    grid-column: 1 / -1;
+}
+
+input[type="file"] {
+    padding: 10px;
+    border: 2px dashed #667eea;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    background: #f8f9ff;
+}
+
+.option-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.option-input-group label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 600;
+}
+
+.option-input-group input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.options-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 10px;
+    background: #f9f9f9;
+}
+
+.option-item {
+    background: #4CAF50;
+    color: white;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.option-item .delete-option {
+    background: #f44336;
+    border: none;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.dropzone-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dropzone-info {
+    background: #fff3cd;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #856404;
+}
+
+.dropzone-info p {
+    margin: 5px 0;
+}
+
+#dropzone-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.dropzone-item {
+    background: #e3f2fd;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    border-left: 4px solid #2196F3;
+    font-size: 13px;
+}
+
+.save-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    background: #6c757d;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.primary-btn {
+    background: #667eea !important;
+}
+
+.danger-btn {
+    background: #f44336 !important;
+}
+
+.warning-btn {
+    background: #ff9800 !important;
+}
+
+.system-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.canvas-container {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+}
+
+.canvas-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.edit-canvas {
+    position: relative;
+    background: #f5f5f5;
+    border: 2px solid #ddd;
+    min-width: 400px;
+    min-height: 300px;
+}
+
+.edit-canvas img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+}
+
+.edit-canvas .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #999;
+    font-size: 18px;
+}
+
+.edit-dropzone {
+    position: absolute;
+    background: #FFE082;  /* 完全不透明的橙黃色 */
+    border: 2px solid #ff9800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(9px, 0.9vw, 14px);  /* 響應式字體，最小9px最大14px */
+    font-weight: bold;
+    color: #333;
+    cursor: move;
+    user-select: none;
+    padding: 0.3%;
+    overflow: hidden;
+    word-wrap: break-word;
+    line-height: 1.2;
+}
+
+.edit-dropzone:hover {
+    background: #FFD54F;  /* 完全不透明的較深黃色 */
+    border-color: #f57c00;
+}
+
+.edit-dropzone.selected {
+    border-color: #2196F3;
+    border-width: 3px;
+    box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+}
+
+.resize-handle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #2196F3;
+    border: 1px solid white;
+    border-radius: 50%;
+}
+
+.resize-handle.se {
+    bottom: -5px;
+    right: -5px;
+    cursor: se-resize;
+}
+
+/* 遊戲模式樣式 */
+#play-mode {
+    flex-direction: column;
+}
+
+.play-area {
+    display: flex;
+    gap: 20px;
+    height: calc(100vh - 130px);
+}
+
+.options-panel {
+    width: 300px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.options-panel h2 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.play-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+}
+
+.play-draggable {
+    background: #4CAF50;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: grab;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+    font-size: 13px;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.play-draggable:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.play-draggable.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+.play-draggable.hidden {
+    display: none;
+}
+
+.game-canvas-container {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.game-canvas-wrapper {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    max-height: calc(100vh - 300px);
+}
+
+.game-canvas {
+    position: relative;
+    background: #f5f5f5;
+    border: 2px solid #ddd;
+}
+
+.game-canvas img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+}
+
+.game-dropzone {
+    position: absolute;
+    background: #FFFFC8;  /* 完全不透明的黃色 */
+    border: 2px dashed #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(8px, 0.8vw, 12px);  /* 響應式字體，最小8px最大12px */
+    color: #333;
+    text-align: center;
+    padding: 0.3%;  /* 使用百分比 */
+    transition: all 0.3s;
+    cursor: pointer;
+    overflow: hidden;
+    word-wrap: break-word;
+    line-height: 1.2;
+}
+
+.game-dropzone.hovered {
+    border-color: #2196F3;
+    background: #BBDEFB;  /* 完全不透明的藍色 */
+    border-style: solid;
+}
+
+.game-dropzone.occupied {
+    border-color: #f44336;
+    background: #FFCDD2;  /* 完全不透明的紅色 */
+    border-style: solid;
+    cursor: not-allowed;
+}
+
+.game-dropzone.correct {
+    background: #A5D6A7;  /* 完全不透明的綠色 */
+    border-color: #4CAF50;
+}
+
+.game-dropzone.incorrect {
+    background: #EF9A9A;  /* 完全不透明的紅色 */
+    border-color: #f44336;
+}
+
+.game-dropzone.empty {
+    background: #FFF59D;  /* 完全不透明的黃色 */
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.game-controls button {
+    flex: 0 1 auto;
+    white-space: nowrap;
+}
+
+.game-results {
+    font-size: 18px;
+    font-weight: bold;
+    color: #667eea;
+    text-align: center;
+    min-height: 30px;
+}
+
+.game-tips {
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+    margin-top: 5px;
+    padding: 8px;
+    background: #fff3cd;
+    border-radius: 5px;
+    border-left: 4px solid #ffc107;
+}
+
+/* 彈窗樣式 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-form label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 600;
+}
+
+.modal-form input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.answer-selection {
+    display: flex;
+    flex-direction: column;
+}
+
+.answer-selection select {
+    padding: 8px;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+.answer-selection select option {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.answer-selection select option:checked {
+    background: #667eea;
+    color: white;
+}
+
+.answer-selection select option:hover {
+    background: #e3f2fd;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    flex: 1;
+}
+
+.hint {
+    color: #999;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* 響應式設計 */
+@media (max-width: 1024px) {
+    #edit-mode {
+        flex-direction: column;
+    }
+    
+    .edit-panel {
+        width: 100%;
+        max-height: 300px;
+    }
+    
+    .play-area {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .options-panel {
+        width: 100%;
+        max-height: 200px;
+    }
+    
+    .game-canvas-wrapper {
+        max-height: 60vh;
+        width: 100%;
+    }
+    
+    .game-canvas {
+        width: 100% !important;
+        height: auto !important;
+    }
+    
+    .game-canvas img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 60vh;
+        object-fit: contain;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+    }
+    
+    .header {
+        padding: 15px 10px;
+    }
+    
+    .header h1 {
+        font-size: 18px;
+    }
+    
+    .mode-switch {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .mode-switch button {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+    
+    /* 編輯模式移動端優化 */
+    #edit-mode {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .edit-panel {
+        max-height: none;
+        overflow-y: visible;
+    }
+    
+    .panel-section h2 {
+        font-size: 16px;
+    }
+    
+    .canvas-container {
+        min-height: 300px;
+        padding: 10px;
+    }
+    
+    .edit-canvas {
+        width: 100% !important;
+        height: auto !important;
+        min-width: auto !important;
+        min-height: 200px !important;
+    }
+    
+    .edit-canvas img {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 100% !important;
+    }
+    
+    .edit-dropzone {
+        font-size: clamp(7px, 1.5vw, 11px);  /* 響應式字體 */
+        min-width: 5%;  /* 最小寬度改為百分比 */
+        min-height: 3%;  /* 最小高度改為百分比 */
+        border-width: 1px;
+    }
+    
+    /* 遊戲模式移動端優化 */
+    .play-area {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .options-panel {
+        max-height: 150px;
+        padding: 15px;
+    }
+    
+    .options-panel h2 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    
+    .play-options {
+        max-height: 100px;
+        gap: 6px;
+    }
+    
+    .play-draggable {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+    
+    .game-canvas-container {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .game-canvas-wrapper {
+        max-height: 50vh;
+        width: 100%;
+        overflow: hidden;
+    }
+    
+    .game-canvas {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 200px;
+    }
+    
+    .game-canvas img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 50vh;
+        object-fit: contain;
+    }
+    
+    .game-dropzone {
+        font-size: clamp(7px, 1.2vw, 10px);  /* 響應式字體 */
+        padding: 0.5%;  /* 響應式內邊距 */
+        min-width: 5%;  /* 最小寬度改為百分比 */
+        min-height: 3%;  /* 最小高度改為百分比 */
+        line-height: 1.2;
+        border-width: 1px;  /* 邊框也變細 */
+    }
+    
+    .game-controls {
+        flex-wrap: nowrap;
+        gap: 8px;
+        width: 100%;
+        justify-content: center;
+        overflow-x: auto;
+    }
+    
+    .game-controls button {
+        flex: 0 0 auto;
+        min-width: 90px;
+        max-width: 140px;
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+    
+    .game-results {
+        font-size: 14px;
+    }
+    
+    .game-tips {
+        font-size: 11px;
+        padding: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 14px;
+    }
+    
+    .mode-switch button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    /* 超小屏幕優化 */
+    #play-mode {
+        padding: 5px;
+    }
+    
+    .play-area {
+        padding: 5px;
+        gap: 5px;
+    }
+    
+    .options-panel {
+        padding: 10px;
+        max-height: 120px;
+    }
+    
+    .play-options {
+        max-height: 80px;
+    }
+    
+    .play-draggable {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+    
+    .game-canvas-container {
+        padding: 5px;
+    }
+    
+    .game-canvas-wrapper {
+        max-height: 45vh;
+    }
+    
+    .game-canvas img {
+        max-height: 45vh;
+    }
+    
+    .game-dropzone {
+        font-size: clamp(6px, 1.5vw, 9px);  /* 響應式字體 */
+        padding: 0.5%;  /* 響應式內邊距 */
+        min-width: 5%;  /* 最小寬度改為百分比 */
+        min-height: 3%;  /* 最小高度改為百分比 */
+        border-width: 1px;
+    }
+    
+    .game-controls {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    
+    .game-controls button {
+        flex: 1 1 calc(50% - 3px);
+        font-size: 11px;
+        padding: 8px 6px;
+        min-width: 0;
+        max-width: none;
+    }
+    
+    .game-results {
+        font-size: 13px;
+    }
+    
+    .game-tips {
+        font-size: 10px;
+        padding: 5px;
+    }
+}
+
+/* 滾動條美化 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5568d3;
+}
+
